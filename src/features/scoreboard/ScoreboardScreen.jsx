@@ -5,6 +5,10 @@ import { useStandings } from './hooks/useStandings.js';
 import { weekInfo } from './scoring.js';
 import { StandingsTable } from './components/StandingsTable.jsx';
 import { ReplayScheduleToggle } from '@/shared/components/ReplayScheduleToggle.jsx';
+import { Segmented } from '@/shared/components/Segmented.jsx';
+import { useStoredState } from '@/shared/hooks/useStoredState.js';
+import { useWeeklyDetail } from './hooks/useWeeklyDetail.js';
+import { WeeklyTable } from './components/WeeklyTable.jsx';
 
 export function ScoreboardScreen() {
   const sel = useWeekSelector(1);
@@ -18,12 +22,17 @@ export function ScoreboardScreen() {
   // Only weeks that have happened (through the current one).
   const shownWeeks = currentWeek == null ? weeks : weeks.filter(w => w <= currentWeek);
   const info = weekInfo(week);
+  // Overall: season standings (with this week's points). Weekly: this week's record, points, max.
+  const [view, setView] = useStoredState('scoreboard-view', 'overall', 'session');
+  const weeklyRows = useWeeklyDetail(week, view === 'weekly');
 
   return (
     <div className="pad">
       <div className="panel">
         <h2>Scoreboard</h2>
         <WeekSelect week={week} weeks={shownWeeks} onChange={setWeek} />
+        <Segmented className="scoreboard-view" label="Scoreboard view" value={view} onChange={setView}
+          options={[['overall', 'Overall'], ['weekly', 'Weekly']]} />
         {progress
           ? (
             <div className="sample-note">
@@ -32,11 +41,22 @@ export function ScoreboardScreen() {
             </div>
           )
           : info?.isSample && <p className="sample-note">Week {week} scores are sample data — these games aren't final yet.</p>}
-        <p className="muted small">
-          Wk {week} is this week's points{info?.possible ? ` (out of ${info.possible})` : ''}. Total is the season through Week {week}{week > 0 ? `; arrows show the change since Week ${week - 1}` : ''}.
-        </p>
-        {loading ? <Centered>Loading…</Centered> : (
-          <StandingsTable week={week} weeklyRecords={weeklyRecords} overallRecords={overallRecords} priorRanks={week > 0 ? priorRanks : null} />
+        {view === 'weekly' ? (
+          <>
+            <p className="muted small">
+              Week {week} only{info?.possible ? ` (out of ${info.possible})` : ''}. Record is picks right–wrong on finished games; Max adds every point still riding on games that aren't final.
+            </p>
+            {weeklyRows == null ? <Centered>Loading…</Centered> : <WeeklyTable week={week} rows={weeklyRows} />}
+          </>
+        ) : (
+          <>
+            <p className="muted small">
+              Wk {week} is this week's points{info?.possible ? ` (out of ${info.possible})` : ''}. Total is the season through Week {week}{week > 0 ? `; arrows show the change since Week ${week - 1}` : ''}.
+            </p>
+            {loading ? <Centered>Loading…</Centered> : (
+              <StandingsTable week={week} weeklyRecords={weeklyRecords} overallRecords={overallRecords} priorRanks={week > 0 ? priorRanks : null} />
+            )}
+          </>
         )}
       </div>
     </div>

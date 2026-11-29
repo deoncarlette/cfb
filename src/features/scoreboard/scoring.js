@@ -146,3 +146,34 @@ export function rankMap(records) {
   const scores = records.map(r => r.score ?? -1);
   return new Map(records.map(r => [r.user_name, rankOf(r.score ?? -1, scores)]));
 }
+
+// ---- Weekly view: record, points and max for each player ----
+// Rows: { user_name, entered, points, wins, losses, max, mock }. Points are the week's score
+// (same as the overall view uses); W–L comes from each pick against ESPN's finals; max is points
+// plus the confidence still riding on games that aren't final. mock = the ballot is made-up sample
+// data, so there's no real record to show.
+export async function weeklyDetail(week) {
+  const rows = (await recordsForWeek(week)) || [];
+  const games = week === REPLAY_WEEK ? await replayedGames() : await fetchGamesFor(week, [80, 81]).catch(() => []);
+  const sample = await samplePicksForWeek(week, games).catch(() => null);
+  const slate = sample ? games.filter(g => sample.gameIds.includes(g.id)) : [];
+  const winners = new Map(slate.map(g => [g.id, gameWinnerId(g)]));
+  const norm = s => s.trim().toLowerCase();
+  const saved = new Map((await getAllPicksForWeek(week).catch(() => [])).map(e => [norm(e.user_name), e]));
+  return rows.map(r => {
+    const key = norm(r.user_name);
+    const fromFile = sample?.ballots.get(key);
+    const ballot = fromFile && !fromFile.isMock ? fromFile : saved.get(key) || fromFile;
+    const entered = r.entered !== false && r.score !== undefined && !!ballot;
+    let wins = 0, losses = 0, pending = 0;
+    Object.entries(ballot?.picks || {}).forEach(([gid, p]) => {
+      if (!winners.has(gid)) return;
+      const w = winners.get(gid);
+      if (!w) pending += Number(p.confidence) || 0;
+      else if (w === p.winner) wins++;
+      else losses++;
+    });
+    const points = Number(r.score) || 0;
+    return { user_name: r.user_name, entered, points, wins, losses, max: points + pending, mock: !!ballot?.isMock };
+  });
+}
