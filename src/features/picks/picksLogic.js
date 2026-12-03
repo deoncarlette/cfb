@@ -126,11 +126,10 @@ export function quickPickWinners(games, mode, polls = null) {
 }
 
 // Card order → what gets saved. Top card = most confident = highest points.
-// top: points for the first card (default order.length, i.e. N..1).
-export function buildPicksMap(order, winners, top = null) {
+// values: points by card position (weeks with their own point values); default N..1.
+export function buildPicksMap(order, winners, values = null) {
   const picksMap = {};
-  const hi = top || order.length;
-  order.forEach((gameId, idx) => { picksMap[gameId] = { winner: winners[gameId], confidence: hi - idx }; });
+  order.forEach((gameId, idx) => { picksMap[gameId] = { winner: winners[gameId], confidence: values ? values[idx] : order.length - idx }; });
   return picksMap;
 }
 
