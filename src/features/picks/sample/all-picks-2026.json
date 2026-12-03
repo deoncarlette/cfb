@@ -41436,10 +41436,10 @@
     },
     {
       "week": 14,
-      "gameCount": 11,
-      "possiblePoints": 110,
-      "gameSlateSource": "conference_championships_fbschedules",
-      "pointsRule": "1-10, repeats allowed",
+      "gameCount": 6,
+      "possiblePoints": 45,
+      "gameSlateSource": "google_form_conference_championships",
+      "pointsRule": "1-10, each number once",
       "games": [
         {
           "gameId": "2026-w14-g01",
@@ -41453,24 +41453,15 @@
         {
           "gameId": "2026-w14-g02",
           "gameNumber": 2,
-          "matchup": "Louisiana Tech vs Georgia Southern",
+          "matchup": "Utah vs Texas Tech",
           "teams": [
-            "Louisiana Tech",
-            "Georgia Southern"
+            "Utah",
+            "Texas Tech"
           ]
         },
         {
           "gameId": "2026-w14-g03",
           "gameNumber": 3,
-          "matchup": "Texas Tech vs Utah",
-          "teams": [
-            "Texas Tech",
-            "Utah"
-          ]
-        },
-        {
-          "gameId": "2026-w14-g04",
-          "gameNumber": 4,
           "matchup": "San Diego State vs Boise State",
           "teams": [
             "San Diego State",
@@ -41478,62 +41469,26 @@
           ]
         },
         {
+          "gameId": "2026-w14-g04",
+          "gameNumber": 4,
+          "matchup": "Miami vs Wake Forest",
+          "teams": [
+            "Miami",
+            "Wake Forest"
+          ]
+        },
+        {
           "gameId": "2026-w14-g05",
           "gameNumber": 5,
-          "matchup": "North Dakota State vs New Mexico",
+          "matchup": "Georgia vs Texas",
           "teams": [
-            "North Dakota State",
-            "New Mexico"
+            "Georgia",
+            "Texas"
           ]
         },
         {
           "gameId": "2026-w14-g06",
           "gameNumber": 6,
-          "matchup": "Wake Forest vs Miami",
-          "teams": [
-            "Wake Forest",
-            "Miami"
-          ]
-        },
-        {
-          "gameId": "2026-w14-g07",
-          "gameNumber": 7,
-          "matchup": "Toledo vs Buffalo",
-          "teams": [
-            "Toledo",
-            "Buffalo"
-          ]
-        },
-        {
-          "gameId": "2026-w14-g08",
-          "gameNumber": 8,
-          "matchup": "Alabama A&M vs Prairie View A&M",
-          "teams": [
-            "Alabama A&M",
-            "Prairie View A&M"
-          ]
-        },
-        {
-          "gameId": "2026-w14-g09",
-          "gameNumber": 9,
-          "matchup": "Texas vs Georgia",
-          "teams": [
-            "Texas",
-            "Georgia"
-          ]
-        },
-        {
-          "gameId": "2026-w14-g10",
-          "gameNumber": 10,
-          "matchup": "North Texas vs UTSA",
-          "teams": [
-            "North Texas",
-            "UTSA"
-          ]
-        },
-        {
-          "gameId": "2026-w14-g11",
-          "gameNumber": 11,
           "matchup": "UCLA vs Indiana",
           "teams": [
             "UCLA",

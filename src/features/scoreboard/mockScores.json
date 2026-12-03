@@ -2919,10 +2919,10 @@
     {
       "week": 14,
       "label": "Week 14",
-      "possiblePoints": 110,
+      "possiblePoints": 45,
       "status": "mock_upcoming",
       "source": "live_from_picks",
-      "notes": "Week 14 (conference championships): 1–10 points per game, repeats allowed; scored live from picks once they are loaded.",
+      "notes": "Week 14 (conference championships): 6 games, 1–10 points per game, each number once; scored live from picks once they are loaded.",
       "standings": [
         {
           "userId": "bean",

@@ -36,12 +36,25 @@ export function WeekPicks({ week, userName, nameKey }) {
   const [savedAt, setSavedAt] = useState(null);
   const [draft, setDraft] = useState(null); // unsubmitted picks saved on this device
   // Most weeks rank the games 1..N (card order = points). Some weeks (conference championships)
-  // give each game its own 1–max points, repeats allowed: free mode, points kept per game here.
+  // give each game its own 1–max points instead: free mode, points kept per game here. Unless the
+  // rule allows repeats, each value can be used once — taking one another game has swaps them.
   const rule = typeof week === 'number' ? pointsRuleFor(week) : null;
-  const free = !!rule?.repeat;
+  const free = !!rule;
+  const unique = free && !rule.repeat;
   const maxPts = rule?.max || 10;
   const [freePts, setFreePts] = useState({}); // { gameId: points } — free mode only
   const clampPts = n => Math.min(maxPts, Math.max(1, Math.round(n)));
+  function setGamePts(gameId, n) {
+    setFreePts(p => {
+      const next = { ...p, [gameId]: n };
+      if (unique) {
+        const holder = Object.keys(p).find(id => id !== gameId && p[id] === n);
+        if (holder && isLocked(holder)) return p; // a locked game keeps its number
+        if (holder) { if (p[gameId]) next[holder] = p[gameId]; else delete next[holder]; }
+      }
+      return next;
+    });
+  }
   // Whose picks are on the cards: '' = yours; else another player's (in the address, so the
   // Scoreboard can link here and Back returns).
   const nav = useNav();
@@ -324,7 +337,7 @@ export function WeekPicks({ week, userName, nameKey }) {
             <>
               <p className="muted small">
                 {free
-                  ? `Pick a winner on each card and give it 1–${maxPts} points with the arrows or number. You can repeat numbers.`
+                  ? `Pick a winner on each card and give it 1–${maxPts} points with the arrows or number. ${unique ? 'Each number can be used once; taking one another game has swaps them.' : 'You can repeat numbers.'}`
                   : sortBy === 'points'
                   ? 'Pick a winner on each card, then drag (or use the arrows/number) to set confidence. Top = most confident.'
                   : 'Sorted by kickoff: pick winners and set points with the arrows or number. Switch to Points to drag cards into order.'}
@@ -385,9 +398,9 @@ export function WeekPicks({ week, userName, nameKey }) {
                     dragProps={sortBy === 'points' && !free ? dragPropsFor(gameId) : undefined}
                     onPick={teamId => setWinners(w => togglePick(w, gameId, teamId))}
                     onMove={dir => (free
-                      ? setFreePts(p => ({ ...p, [gameId]: clampPts((p[gameId] || 0) - dir) })) // ↑ (dir −1) = more points
+                      ? setGamePts(gameId, clampPts((freePts[gameId] || 0) - dir)) // ↑ (dir −1) = more points
                       : move(gameId, dir))}
-                    onSetPoints={points => (free ? setFreePts(p => ({ ...p, [gameId]: clampPts(points) })) : moveToConfidence(gameId, points))}
+                    onSetPoints={points => (free ? setGamePts(gameId, clampPts(points)) : moveToConfidence(gameId, points))}
                   />
                 );
               })}
