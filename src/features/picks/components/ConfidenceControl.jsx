@@ -63,16 +63,15 @@ export function ConfidenceControl({ points, max, canUp, canDown, locked, result,
 // (Done/Go on a phone keypad) or leaving the box — so typing "12" doesn't jump to 1 first.
 // Too high goes to the top (max), too low to the bottom (1); blank leaves the card where it is.
 function PointsInput({ points, max, onSetPoints }) {
-  const show = v => (v == null ? '' : String(v)); // no points yet (1–10 weeks): empty box
-  const [text, setText] = useState(show(points));
+  const [text, setText] = useState(String(points));
   const [editing, setEditing] = useState(false);
   const cancelled = useRef(false);
-  useEffect(() => { if (!editing) setText(show(points)); }, [points, editing]);
+  useEffect(() => { if (!editing) setText(String(points)); }, [points, editing]);
   function commit() {
     setEditing(false);
-    if (cancelled.current) { cancelled.current = false; setText(show(points)); return; }
+    if (cancelled.current) { cancelled.current = false; setText(String(points)); return; }
     const n = Math.round(Number(text));
-    if (text.trim() === '' || !Number.isFinite(n)) { setText(show(points)); return; }
+    if (text.trim() === '' || !Number.isFinite(n)) { setText(String(points)); return; }
     const clamped = Math.min(max, Math.max(1, n));
     setText(String(clamped));
     if (clamped !== points) onSetPoints(clamped);
@@ -87,7 +86,6 @@ function PointsInput({ points, max, onSetPoints }) {
       min={1}
       max={max}
       value={text}
-      placeholder="–"
       onFocus={e => { setEditing(true); e.target.select(); }}
       onChange={e => setText(e.target.value)}
       onBlur={commit}

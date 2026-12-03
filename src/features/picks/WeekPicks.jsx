@@ -29,32 +29,15 @@ import { pointsRuleFor } from '@/services/data/weekPresets.js';
 export function WeekPicks({ week, userName, nameKey }) {
   const { games, sample, loading, error, lock, anyLive, updatedAt, isReplay } = usePicksWeek(week);
   const isLocked = id => lock.lockedIds.has(id);
-  const { order, setOrder, move, canMove, moveToConfidence, dragPropsFor } = useConfidenceOrder(isLocked);
+  // Points for the top card: usually the number of games (N..1); some weeks set a higher top
+  // (conference championships: 10, 9, 8, … — the highest values available).
+  const topPts = (typeof week === 'number' && pointsRuleFor(week)?.max) || null;
+  const { order, setOrder, move, canMove, moveToConfidence, dragPropsFor } = useConfidenceOrder(isLocked, topPts);
   const [winners, setWinners] = useState({});
   const [existing, setExisting] = useState(null);
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState(null);
   const [draft, setDraft] = useState(null); // unsubmitted picks saved on this device
-  // Most weeks rank the games 1..N (card order = points). Some weeks (conference championships)
-  // give each game its own 1–max points instead: free mode, points kept per game here. Unless the
-  // rule allows repeats, each value can be used once — taking one another game has swaps them.
-  const rule = typeof week === 'number' ? pointsRuleFor(week) : null;
-  const free = !!rule;
-  const unique = free && !rule.repeat;
-  const maxPts = rule?.max || 10;
-  const [freePts, setFreePts] = useState({}); // { gameId: points } — free mode only
-  const clampPts = n => Math.min(maxPts, Math.max(1, Math.round(n)));
-  function setGamePts(gameId, n) {
-    setFreePts(p => {
-      const next = { ...p, [gameId]: n };
-      if (unique) {
-        const holder = Object.keys(p).find(id => id !== gameId && p[id] === n);
-        if (holder && isLocked(holder)) return p; // a locked game keeps its number
-        if (holder) { if (p[gameId]) next[holder] = p[gameId]; else delete next[holder]; }
-      }
-      return next;
-    });
-  }
   // Whose picks are on the cards: '' = yours; else another player's (in the address, so the
   // Scoreboard can link here and Back returns).
   const nav = useNav();
@@ -74,16 +57,6 @@ export function WeekPicks({ week, userName, nameKey }) {
   // TODO (Auth pass, see README): shuffle only on a player's first load of the week and save it.
   function showEntry(entry) {
     const blank = !entry || !Object.keys(entry.picks || {}).length;
-    if (free) {
-      // Free points: no ranking to randomize. Cards start in kickoff order (or by saved points,
-      // highest first) and stay put while you change points.
-      const kick = id => new Date(games.find(g => g.id === id)?.date || 0).getTime();
-      const pts = blank ? {} : Object.fromEntries(Object.entries(entry.picks).map(([id, p]) => [id, Number(p.confidence) || null]));
-      setWinners(blank ? {} : Object.fromEntries(Object.entries(entry.picks).map(([id, p]) => [id, p.winner])));
-      setFreePts(pts);
-      setOrder(games.map(g => g.id).sort((a, b) => (pts[b] || 0) - (pts[a] || 0) || kick(a) - kick(b)));
-      return;
-    }
     if (blank) { setWinners({}); setOrder(withMissedAtBottom(shuffled(games.map(g => g.id)), entry)); return; }
     const restored = restoreSavedPicks(entry, games);
     setWinners(restored.winners);
@@ -99,11 +72,6 @@ export function WeekPicks({ week, userName, nameKey }) {
     const ids = new Set(games.map(g => g.id));
     const open = Object.entries(d.winners || {}).filter(([id]) => ids.has(id) && !isLocked(id));
     setWinners(w => ({ ...Object.fromEntries(Object.entries(w).filter(([id]) => isLocked(id))), ...Object.fromEntries(open) }));
-    if (free) {
-      const openPts = Object.entries(d.points || {}).filter(([id]) => ids.has(id) && !isLocked(id));
-      setFreePts(p => ({ ...Object.fromEntries(Object.entries(p).filter(([id]) => isLocked(id))), ...Object.fromEntries(openPts) }));
-      return;
-    }
     const sameGames = d.order?.length === ids.size && d.order.every(id => ids.has(id));
     if (sameGames) setOrder(withMissedAtBottom(d.order, source));
   }
@@ -130,14 +98,6 @@ export function WeekPicks({ week, userName, nameKey }) {
   const lockKey = [...lock.lockedIds].sort().join(',');
   useEffect(() => {
     if (!lock.anyLocked || !order.length) return;
-    if (free) { // missed games just score nothing; drop any unsaved pick/points on them
-      const drop = [...new Set([...Object.keys(winners), ...Object.keys(freePts)])].filter(id => isMissed(id));
-      if (drop.length) {
-        setWinners(w => Object.fromEntries(Object.entries(w).filter(([id]) => !drop.includes(id))));
-        setFreePts(p => Object.fromEntries(Object.entries(p).filter(([id]) => !drop.includes(id))));
-      }
-      return;
-    }
     const next = withMissedAtBottom(order);
     if (next.some((id, i) => id !== order[i])) setOrder(next);
     const drop = Object.keys(winners).filter(id => isMissed(id));
@@ -181,9 +141,7 @@ export function WeekPicks({ week, userName, nameKey }) {
     setSaving(true);
     // Games that have already locked keep the pick they had when they locked — your saved one,
     // or the sample ballot that was showing as yours — or stay unpicked.
-    const picksMap = free
-      ? Object.fromEntries(games.filter(g => winners[g.id] && freePts[g.id]).map(g => [g.id, { winner: winners[g.id], confidence: freePts[g.id] }]))
-      : buildPicksMap(order, winners);
+    const picksMap = buildPicksMap(order, winners, topPts);
     const lockedSource = existing || sample;
     lock.lockedIds.forEach(id => {
       if (lockedSource?.picks?.[id]) picksMap[id] = lockedSource.picks[id]; else delete picksMap[id];
@@ -197,20 +155,18 @@ export function WeekPicks({ week, userName, nameKey }) {
 
   function handleSaveDraft() {
     const open = Object.fromEntries(Object.entries(winners).filter(([id]) => !isLocked(id)));
-    const openPts = free ? Object.fromEntries(Object.entries(freePts).filter(([id]) => !isLocked(id))) : null;
-    setDraft(saveDraft(week, open, order, openPts));
+    setDraft(saveDraft(week, open, order));
   }
   // Clear: drop the draft and every pick on a game that's still open.
   function handleClearDraft() {
     clearDraft(week); setDraft(null);
     setWinners(w => Object.fromEntries(Object.entries(w).filter(([id]) => isLocked(id))));
-    setFreePts(p => Object.fromEntries(Object.entries(p).filter(([id]) => isLocked(id))));
   }
 
   const gameById = useMemo(() => Object.fromEntries(games.map(g => [g.id, g])), [games]);
-  const pickedCount = games.filter(g => winners[g.id] && (!free || freePts[g.id])).length;
+  const pickedCount = games.filter(g => winners[g.id]).length;
   const openGames = games.filter(g => !isLocked(g.id));
-  const allPicked = openGames.length > 0 && openGames.every(g => winners[g.id] && (!free || freePts[g.id]));
+  const allPicked = openGames.length > 0 && openGames.every(g => winners[g.id]);
 
   // Once a game locks, show the confidence actually submitted for it (it can differ from card
   // position if a game was dropped from the slate). Before that, position = points.
@@ -244,11 +200,10 @@ export function WeekPicks({ week, userName, nameKey }) {
   }) : null);
   const pointsFor = gameId => {
     const saved = shown.entry?.picks?.[gameId]?.confidence;
-    if (free) return isLocked(gameId) ? saved ?? null : freePts[gameId] ?? null;
     const ranking = shown.fullOrder || order;
-    return isLocked(gameId) && saved != null ? saved : ranking.length - ranking.indexOf(gameId);
+    return isLocked(gameId) && saved != null ? saved : (topPts || ranking.length) - ranking.indexOf(gameId);
   };
-  const totals = weekTotals(games, shown.winners, id => pointsFor(id) || 0);
+  const totals = weekTotals(games, shown.winners, pointsFor);
 
   // Locked week with games underway or done: group into Live / Completed / Upcoming; otherwise
   // one list (all upcoming). Live and Completed always go by points (highest first). Upcoming
@@ -336,9 +291,7 @@ export function WeekPicks({ week, userName, nameKey }) {
           {!lock.allLocked && !viewingOther && (
             <>
               <p className="muted small">
-                {free
-                  ? `Pick a winner on each card and give it 1–${maxPts} points with the arrows or number. ${unique ? 'Each number can be used once; taking one another game has swaps them.' : 'You can repeat numbers.'}`
-                  : sortBy === 'points'
+                {sortBy === 'points'
                   ? 'Pick a winner on each card, then drag (or use the arrows/number) to set confidence. Top = most confident.'
                   : 'Sorted by kickoff: pick winners and set points with the arrows or number. Switch to Points to drag cards into order.'}
                 {' '}{pickedCount} of {games.length} picked.
@@ -384,7 +337,7 @@ export function WeekPicks({ week, userName, nameKey }) {
                     key={gameId}
                     week={week}
                     game={game}
-                    total={free ? maxPts : order.length}
+                    total={topPts || order.length}
                     points={pointsFor(gameId)}
                     result={pickResult(game, shown.winners[gameId], pointsFor(gameId))}
                     live={liveStanding(game, shown.winners[gameId])}
@@ -392,15 +345,13 @@ export function WeekPicks({ week, userName, nameKey }) {
                     missed={!viewingOther && isMissed(gameId)}
                     layout={cardLayout}
                     locked={readOnly}
-                    canUp={!readOnly && (free ? (freePts[gameId] || 0) < maxPts : canMove(gameId, -1))}
-                    canDown={!readOnly && (free ? (freePts[gameId] || 0) > 1 : canMove(gameId, 1))}
+                    canUp={!readOnly && canMove(gameId, -1)}
+                    canDown={!readOnly && canMove(gameId, 1)}
                     pool={poolFor(gameId)}
-                    dragProps={sortBy === 'points' && !free ? dragPropsFor(gameId) : undefined}
+                    dragProps={sortBy === 'points' ? dragPropsFor(gameId) : undefined}
                     onPick={teamId => setWinners(w => togglePick(w, gameId, teamId))}
-                    onMove={dir => (free
-                      ? setGamePts(gameId, clampPts((freePts[gameId] || 0) - dir)) // ↑ (dir −1) = more points
-                      : move(gameId, dir))}
-                    onSetPoints={points => (free ? setGamePts(gameId, clampPts(points)) : moveToConfidence(gameId, points))}
+                    onMove={dir => move(gameId, dir)}
+                    onSetPoints={points => moveToConfidence(gameId, points)}
                   />
                 );
               })}
@@ -416,7 +367,7 @@ export function WeekPicks({ week, userName, nameKey }) {
               saved={!!savedAt}
               onSubmit={handleSubmit}
               draftAt={draft?.savedAt}
-              canSaveDraft={openGames.some(g => winners[g.id] || (free && freePts[g.id]))}
+              canSaveDraft={openGames.some(g => winners[g.id])}
               onSaveDraft={handleSaveDraft}
               onClear={handleClearDraft}
             />

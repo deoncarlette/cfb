@@ -1,15 +1,14 @@
 // Week settings set by the commissioner outside the app (for this preview, where Commish saves
 // only on the commish's own device): they apply to everyone until a week's own saved setting
 // says otherwise. deadlineIso: when the whole slate locks.
-// points: how confidence works that week. Default (none) = rank the games 1..N, each value once.
-// { max: 10 } = give each game 1–max points, each value at most once (more values than games).
-// { max: 10, repeat: true } = the same, but values can repeat.
+// points: { max } = rank the games as usual, but the top card is worth max and the rest count
+// down from it (6 games with max 10 → 10, 9, 8, 7, 6, 5). Default: top = number of games.
 export const WEEK_PRESETS = {
   13: { deadlineIso: '2026-11-26T20:00:00-06:00' }, // Hate Week: Thanksgiving Thursday, 8 PM Central
-  14: { deadlineIso: '2026-12-04T12:00:00-06:00', points: { max: 10 } } // Conference championships: Friday noon Central; 1–10, each number once
+  14: { deadlineIso: '2026-12-04T12:00:00-06:00', points: { max: 10 } } // Conference championships: Friday noon Central; ranked 10 down
 };
 
-// The week's points rule, or null for the usual 1..N ranking.
+// The week's points rule, or null for the usual N..1 ranking.
 export const pointsRuleFor = week => WEEK_PRESETS[week]?.points || null;
 
 export const withPreset = (week, cfg) => {

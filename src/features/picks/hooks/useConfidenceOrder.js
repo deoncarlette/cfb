@@ -4,7 +4,9 @@ import { useState } from 'react';
 // Handles drag-and-drop, the ↑/↓ arrows, and typing a point value.
 // isFixed(gameId): that game is locked (its kickoff passed), so it keeps its spot and its
 // points; everything else moves around it.
-export function useConfidenceOrder(isFixed = () => false) {
+// top: points for the top card (default: the number of games, so 1..N). A week with a higher
+// top (conference championships: 10) counts down from there: 10, 9, 8, …
+export function useConfidenceOrder(isFixed = () => false, top = null) {
   const [order, setOrder] = useState([]);
   const [draggingId, setDraggingId] = useState(null);
 
@@ -38,8 +40,9 @@ export function useConfidenceOrder(isFixed = () => false) {
   // points: 1..N, where N (highest) belongs at the top of the list.
   function moveToConfidence(gameId, points) {
     const n = order.length;
-    const clamped = Math.max(1, Math.min(n, Math.round(points) || 1));
-    moveTo(gameId, n - clamped);
+    const hi = top || n;
+    const clamped = Math.max(hi - n + 1, Math.min(hi, Math.round(points) || 1));
+    moveTo(gameId, hi - clamped);
   }
 
   function drop(targetId) {
