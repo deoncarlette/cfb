@@ -43,3 +43,11 @@ export async function commonOpponents(awayId, homeId) {
   });
   return [...out.values()];
 }
+
+// Earlier meetings between the two teams this season (a conference title-game rematch, say):
+// the away team's finished games against the home team. → [result] in date order, from the
+// away team's side ({ date, us, them, won }).
+export async function headToHead(awayId, homeId) {
+  const a = await fetchTeamResults(awayId);
+  return a.filter(g => g.opp.id === String(homeId));
+}
