@@ -41496,7 +41496,140 @@
           ]
         }
       ],
-      "ballots": []
+      "ballots": [
+        {
+          "playerId": "deandra",
+          "playerName": "Deandra",
+          "entered": true,
+          "participationSource": "pool_sheet",
+          "weeklyScore": null,
+          "isMockScore": false,
+          "source": "pool_sheet",
+          "isMockBallot": false,
+          "picks": [
+            {
+              "gameId": "2026-w14-g01",
+              "gameNumber": 1,
+              "matchup": "Jacksonville State vs Liberty",
+              "pick": "Liberty",
+              "confidence": 9,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w14-g02",
+              "gameNumber": 2,
+              "matchup": "Utah vs Texas Tech",
+              "pick": "Texas Tech",
+              "confidence": 5,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w14-g03",
+              "gameNumber": 3,
+              "matchup": "San Diego State vs Boise State",
+              "pick": "Boise State",
+              "confidence": 10,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w14-g04",
+              "gameNumber": 4,
+              "matchup": "Miami vs Wake Forest",
+              "pick": "Miami",
+              "confidence": 8,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w14-g05",
+              "gameNumber": 5,
+              "matchup": "Georgia vs Texas",
+              "pick": "Georgia",
+              "confidence": 7,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w14-g06",
+              "gameNumber": 6,
+              "matchup": "UCLA vs Indiana",
+              "pick": "Indiana",
+              "confidence": 6,
+              "source": "pool_sheet",
+              "isMock": false
+            }
+          ]
+        },
+        {
+          "playerId": "chat-gpt",
+          "playerName": "Chat GPT",
+          "entered": true,
+          "participationSource": "pool_sheet",
+          "weeklyScore": null,
+          "isMockScore": false,
+          "source": "pool_sheet",
+          "isMockBallot": false,
+          "picks": [
+            {
+              "gameId": "2026-w14-g01",
+              "gameNumber": 1,
+              "matchup": "Jacksonville State vs Liberty",
+              "pick": "Liberty",
+              "confidence": 9,
+              "source": "chatgpt_pick",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w14-g02",
+              "gameNumber": 2,
+              "matchup": "Utah vs Texas Tech",
+              "pick": "Texas Tech",
+              "confidence": 5,
+              "source": "chatgpt_pick",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w14-g03",
+              "gameNumber": 3,
+              "matchup": "San Diego State vs Boise State",
+              "pick": "Boise State",
+              "confidence": 10,
+              "source": "chatgpt_pick",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w14-g04",
+              "gameNumber": 4,
+              "matchup": "Miami vs Wake Forest",
+              "pick": "Miami",
+              "confidence": 6,
+              "source": "chatgpt_pick",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w14-g05",
+              "gameNumber": 5,
+              "matchup": "Georgia vs Texas",
+              "pick": "Georgia",
+              "confidence": 7,
+              "source": "chatgpt_pick",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w14-g06",
+              "gameNumber": 6,
+              "matchup": "UCLA vs Indiana",
+              "pick": "Indiana",
+              "confidence": 8,
+              "source": "chatgpt_pick",
+              "isMock": false
+            }
+          ]
+        }
+      ]
     }
   ]
 }
