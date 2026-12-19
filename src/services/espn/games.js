@@ -132,9 +132,21 @@ export async function fetchBowlGames() {
   return simulatedBowls([...fbs, ...prior], fcs, bowls);
 }
 
+// Pool weeks from this one on are played on postseason games (CFP rounds and bowls together).
+// ESPN keeps the whole postseason as one list, so these weeks pull all of it and the week's
+// slate (the sample file or the commissioner) picks which games count.
+export const FIRST_POSTSEASON_POOL_WEEK = 15;
+
+async function fetchPostseasonGames() {
+  const response = await fetch(`${ESPN_BASE}/scoreboard?limit=300&seasontype=3&dates=${SEASON}1201-${SEASON + 1}0131&groups=80`);
+  if (!response.ok) throw new Error('Schedule unavailable');
+  return parseEvents((await response.json()).events || []);
+}
+
 // Games for a week number, or bowl games for POSTSEASON.
 export function fetchGamesFor(week, groups) {
   if (week === POSTSEASON) return fetchBowlGames();
+  if (typeof week === 'number' && week >= FIRST_POSTSEASON_POOL_WEEK) return fetchPostseasonGames();
   if (week === 0) return fetchWeekZero(groups);
   return fetchEspnGames(week, groups);
 }
@@ -196,7 +208,7 @@ export async function fetchCurrentWeek() {
     const response = await fetch(`${ESPN_BASE}/scoreboard?groups=80&limit=1`);
     if (!response.ok) return null;
     const data = await response.json();
-    if (data.season?.type === 3) return POSTSEASON;
+    if (data.season?.type === 3) return FIRST_POSTSEASON_POOL_WEEK; // the pool's postseason picks week
     return data.season?.type === 2 && data.week?.number ? data.week.number : null;
   } catch (e) {
     return null;

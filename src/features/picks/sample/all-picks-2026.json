@@ -41630,6 +41630,830 @@
           ]
         }
       ]
+    },
+    {
+      "week": 15,
+      "gameCount": 7,
+      "possiblePoints": 49,
+      "gameSlateSource": "pool_sheet_cfp_first_round_and_bowls",
+      "pointsRule": "1-10, each number once",
+      "games": [
+        {
+          "gameId": "2026-w15-g01",
+          "gameNumber": 1,
+          "matchup": "Alabama vs Cincinnati",
+          "teams": [
+            "Alabama",
+            "Cincinnati"
+          ]
+        },
+        {
+          "gameId": "2026-w15-g02",
+          "gameNumber": 2,
+          "matchup": "Indiana vs BYU",
+          "teams": [
+            "Indiana",
+            "BYU"
+          ]
+        },
+        {
+          "gameId": "2026-w15-g03",
+          "gameNumber": 3,
+          "matchup": "Tennessee vs Iowa",
+          "teams": [
+            "Tennessee",
+            "Iowa"
+          ]
+        },
+        {
+          "gameId": "2026-w15-g04",
+          "gameNumber": 4,
+          "matchup": "Texas vs Boise State",
+          "teams": [
+            "Texas",
+            "Boise State"
+          ]
+        },
+        {
+          "gameId": "2026-w15-g05",
+          "gameNumber": 5,
+          "matchup": "Miami vs Texas Tech",
+          "teams": [
+            "Miami",
+            "Texas Tech"
+          ]
+        },
+        {
+          "gameId": "2026-w15-g06",
+          "gameNumber": 6,
+          "matchup": "Washington vs Arizona State",
+          "teams": [
+            "Washington",
+            "Arizona State"
+          ]
+        },
+        {
+          "gameId": "2026-w15-g07",
+          "gameNumber": 7,
+          "matchup": "New Mexico vs Liberty",
+          "teams": [
+            "New Mexico",
+            "Liberty"
+          ]
+        }
+      ],
+      "ballots": [
+        {
+          "playerId": "deandra",
+          "playerName": "Deandra",
+          "entered": true,
+          "participationSource": "pool_sheet",
+          "weeklyScore": null,
+          "isMockScore": false,
+          "source": "pool_sheet",
+          "isMockBallot": false,
+          "picks": [
+            {
+              "gameId": "2026-w15-g01",
+              "gameNumber": 1,
+              "matchup": "Alabama vs Cincinnati",
+              "pick": "Alabama",
+              "confidence": 9,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g02",
+              "gameNumber": 2,
+              "matchup": "Indiana vs BYU",
+              "pick": "Indiana",
+              "confidence": 4,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g03",
+              "gameNumber": 3,
+              "matchup": "Tennessee vs Iowa",
+              "pick": "Tennessee",
+              "confidence": 8,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g04",
+              "gameNumber": 4,
+              "matchup": "Texas vs Boise State",
+              "pick": "Texas",
+              "confidence": 10,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g05",
+              "gameNumber": 5,
+              "matchup": "Miami vs Texas Tech",
+              "pick": "Miami",
+              "confidence": 5,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g06",
+              "gameNumber": 6,
+              "matchup": "Washington vs Arizona State",
+              "pick": "Washington",
+              "confidence": 7,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g07",
+              "gameNumber": 7,
+              "matchup": "New Mexico vs Liberty",
+              "pick": "Liberty",
+              "confidence": 6,
+              "source": "pool_sheet",
+              "isMock": false
+            }
+          ]
+        },
+        {
+          "playerId": "joseph",
+          "playerName": "Joseph",
+          "entered": true,
+          "participationSource": "pool_sheet",
+          "weeklyScore": null,
+          "isMockScore": false,
+          "source": "pool_sheet",
+          "isMockBallot": false,
+          "picks": [
+            {
+              "gameId": "2026-w15-g01",
+              "gameNumber": 1,
+              "matchup": "Alabama vs Cincinnati",
+              "pick": "Alabama",
+              "confidence": 9,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g02",
+              "gameNumber": 2,
+              "matchup": "Indiana vs BYU",
+              "pick": "Indiana",
+              "confidence": 3,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g03",
+              "gameNumber": 3,
+              "matchup": "Tennessee vs Iowa",
+              "pick": "Tennessee",
+              "confidence": 6,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g04",
+              "gameNumber": 4,
+              "matchup": "Texas vs Boise State",
+              "pick": "Texas",
+              "confidence": 10,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g05",
+              "gameNumber": 5,
+              "matchup": "Miami vs Texas Tech",
+              "pick": "Miami",
+              "confidence": 4,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g06",
+              "gameNumber": 6,
+              "matchup": "Washington vs Arizona State",
+              "pick": "Washington",
+              "confidence": 5,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g07",
+              "gameNumber": 7,
+              "matchup": "New Mexico vs Liberty",
+              "pick": "Liberty",
+              "confidence": 2,
+              "source": "pool_sheet",
+              "isMock": false
+            }
+          ]
+        },
+        {
+          "playerId": "lucy",
+          "playerName": "Lucy",
+          "entered": true,
+          "participationSource": "pool_sheet",
+          "weeklyScore": null,
+          "isMockScore": false,
+          "source": "pool_sheet",
+          "isMockBallot": false,
+          "picks": [
+            {
+              "gameId": "2026-w15-g01",
+              "gameNumber": 1,
+              "matchup": "Alabama vs Cincinnati",
+              "pick": "Alabama",
+              "confidence": 7,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g02",
+              "gameNumber": 2,
+              "matchup": "Indiana vs BYU",
+              "pick": "Indiana",
+              "confidence": 9,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g03",
+              "gameNumber": 3,
+              "matchup": "Tennessee vs Iowa",
+              "pick": "Tennessee",
+              "confidence": 8,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g04",
+              "gameNumber": 4,
+              "matchup": "Texas vs Boise State",
+              "pick": "Texas",
+              "confidence": 10,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g05",
+              "gameNumber": 5,
+              "matchup": "Miami vs Texas Tech",
+              "pick": "Texas Tech",
+              "confidence": 3,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g06",
+              "gameNumber": 6,
+              "matchup": "Washington vs Arizona State",
+              "pick": "Washington",
+              "confidence": 2,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g07",
+              "gameNumber": 7,
+              "matchup": "New Mexico vs Liberty",
+              "pick": "New Mexico",
+              "confidence": 1,
+              "source": "pool_sheet",
+              "isMock": false
+            }
+          ]
+        },
+        {
+          "playerId": "luis",
+          "playerName": "Luis",
+          "entered": true,
+          "participationSource": "pool_sheet",
+          "weeklyScore": null,
+          "isMockScore": false,
+          "source": "pool_sheet",
+          "isMockBallot": false,
+          "picks": [
+            {
+              "gameId": "2026-w15-g01",
+              "gameNumber": 1,
+              "matchup": "Alabama vs Cincinnati",
+              "pick": "Alabama",
+              "confidence": 9,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g02",
+              "gameNumber": 2,
+              "matchup": "Indiana vs BYU",
+              "pick": "Indiana",
+              "confidence": 10,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g03",
+              "gameNumber": 3,
+              "matchup": "Tennessee vs Iowa",
+              "pick": "Iowa",
+              "confidence": 6,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g04",
+              "gameNumber": 4,
+              "matchup": "Texas vs Boise State",
+              "pick": "Texas",
+              "confidence": 8,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g05",
+              "gameNumber": 5,
+              "matchup": "Miami vs Texas Tech",
+              "pick": "Texas Tech",
+              "confidence": 5,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g06",
+              "gameNumber": 6,
+              "matchup": "Washington vs Arizona State",
+              "pick": "Arizona State",
+              "confidence": 7,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g07",
+              "gameNumber": 7,
+              "matchup": "New Mexico vs Liberty",
+              "pick": "Liberty",
+              "confidence": 4,
+              "source": "pool_sheet",
+              "isMock": false
+            }
+          ]
+        },
+        {
+          "playerId": "madelyn",
+          "playerName": "Madelyn",
+          "entered": true,
+          "participationSource": "pool_sheet",
+          "weeklyScore": null,
+          "isMockScore": false,
+          "source": "pool_sheet",
+          "isMockBallot": false,
+          "picks": [
+            {
+              "gameId": "2026-w15-g01",
+              "gameNumber": 1,
+              "matchup": "Alabama vs Cincinnati",
+              "pick": "Alabama",
+              "confidence": 10,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g02",
+              "gameNumber": 2,
+              "matchup": "Indiana vs BYU",
+              "pick": "Indiana",
+              "confidence": 8,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g03",
+              "gameNumber": 3,
+              "matchup": "Tennessee vs Iowa",
+              "pick": "Tennessee",
+              "confidence": 9,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g04",
+              "gameNumber": 4,
+              "matchup": "Texas vs Boise State",
+              "pick": "Texas",
+              "confidence": 7,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g05",
+              "gameNumber": 5,
+              "matchup": "Miami vs Texas Tech",
+              "pick": "Miami",
+              "confidence": 6,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g06",
+              "gameNumber": 6,
+              "matchup": "Washington vs Arizona State",
+              "pick": "Washington",
+              "confidence": 3,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g07",
+              "gameNumber": 7,
+              "matchup": "New Mexico vs Liberty",
+              "pick": "Liberty",
+              "confidence": 2,
+              "source": "pool_sheet",
+              "isMock": false
+            }
+          ]
+        },
+        {
+          "playerId": "mary",
+          "playerName": "Mary",
+          "entered": true,
+          "participationSource": "pool_sheet",
+          "weeklyScore": null,
+          "isMockScore": false,
+          "source": "pool_sheet",
+          "isMockBallot": false,
+          "picks": [
+            {
+              "gameId": "2026-w15-g01",
+              "gameNumber": 1,
+              "matchup": "Alabama vs Cincinnati",
+              "pick": "Alabama",
+              "confidence": 10,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g02",
+              "gameNumber": 2,
+              "matchup": "Indiana vs BYU",
+              "pick": "Indiana",
+              "confidence": 9,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g03",
+              "gameNumber": 3,
+              "matchup": "Tennessee vs Iowa",
+              "pick": "Tennessee",
+              "confidence": 8,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g04",
+              "gameNumber": 4,
+              "matchup": "Texas vs Boise State",
+              "pick": "Texas",
+              "confidence": 7,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g05",
+              "gameNumber": 5,
+              "matchup": "Miami vs Texas Tech",
+              "pick": "Miami",
+              "confidence": 6,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g06",
+              "gameNumber": 6,
+              "matchup": "Washington vs Arizona State",
+              "pick": "Washington",
+              "confidence": 4,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g07",
+              "gameNumber": 7,
+              "matchup": "New Mexico vs Liberty",
+              "pick": "New Mexico",
+              "confidence": 5,
+              "source": "pool_sheet",
+              "isMock": false
+            }
+          ]
+        },
+        {
+          "playerId": "savannah",
+          "playerName": "Savannah",
+          "entered": true,
+          "participationSource": "pool_sheet",
+          "weeklyScore": null,
+          "isMockScore": false,
+          "source": "pool_sheet",
+          "isMockBallot": false,
+          "picks": [
+            {
+              "gameId": "2026-w15-g01",
+              "gameNumber": 1,
+              "matchup": "Alabama vs Cincinnati",
+              "pick": "Alabama",
+              "confidence": 8,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g02",
+              "gameNumber": 2,
+              "matchup": "Indiana vs BYU",
+              "pick": "Indiana",
+              "confidence": 10,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g03",
+              "gameNumber": 3,
+              "matchup": "Tennessee vs Iowa",
+              "pick": "Iowa",
+              "confidence": 6,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g04",
+              "gameNumber": 4,
+              "matchup": "Texas vs Boise State",
+              "pick": "Texas",
+              "confidence": 7,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g05",
+              "gameNumber": 5,
+              "matchup": "Miami vs Texas Tech",
+              "pick": "Miami",
+              "confidence": 9,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g06",
+              "gameNumber": 6,
+              "matchup": "Washington vs Arizona State",
+              "pick": "Arizona State",
+              "confidence": 5,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g07",
+              "gameNumber": 7,
+              "matchup": "New Mexico vs Liberty",
+              "pick": "Liberty",
+              "confidence": 4,
+              "source": "pool_sheet",
+              "isMock": false
+            }
+          ]
+        },
+        {
+          "playerId": "morgan",
+          "playerName": "Morgan",
+          "entered": true,
+          "participationSource": "pool_sheet",
+          "weeklyScore": null,
+          "isMockScore": false,
+          "source": "pool_sheet",
+          "isMockBallot": false,
+          "picks": [
+            {
+              "gameId": "2026-w15-g01",
+              "gameNumber": 1,
+              "matchup": "Alabama vs Cincinnati",
+              "pick": "Alabama",
+              "confidence": 8,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g02",
+              "gameNumber": 2,
+              "matchup": "Indiana vs BYU",
+              "pick": "Indiana",
+              "confidence": 6,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g03",
+              "gameNumber": 3,
+              "matchup": "Tennessee vs Iowa",
+              "pick": "Tennessee",
+              "confidence": 4,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g04",
+              "gameNumber": 4,
+              "matchup": "Texas vs Boise State",
+              "pick": "Texas",
+              "confidence": 2,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g05",
+              "gameNumber": 5,
+              "matchup": "Miami vs Texas Tech",
+              "pick": "Texas Tech",
+              "confidence": 1,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g06",
+              "gameNumber": 6,
+              "matchup": "Washington vs Arizona State",
+              "pick": "Washington",
+              "confidence": 3,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g07",
+              "gameNumber": 7,
+              "matchup": "New Mexico vs Liberty",
+              "pick": "New Mexico",
+              "confidence": 5,
+              "source": "pool_sheet",
+              "isMock": false
+            }
+          ]
+        },
+        {
+          "playerId": "bean",
+          "playerName": "Bean",
+          "entered": true,
+          "participationSource": "pool_sheet",
+          "weeklyScore": null,
+          "isMockScore": false,
+          "source": "pool_sheet",
+          "isMockBallot": false,
+          "picks": [
+            {
+              "gameId": "2026-w15-g01",
+              "gameNumber": 1,
+              "matchup": "Alabama vs Cincinnati",
+              "pick": "Alabama",
+              "confidence": 9,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g02",
+              "gameNumber": 2,
+              "matchup": "Indiana vs BYU",
+              "pick": "Indiana",
+              "confidence": 10,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g03",
+              "gameNumber": 3,
+              "matchup": "Tennessee vs Iowa",
+              "pick": "Tennessee",
+              "confidence": 6,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g04",
+              "gameNumber": 4,
+              "matchup": "Texas vs Boise State",
+              "pick": "Texas",
+              "confidence": 8,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g05",
+              "gameNumber": 5,
+              "matchup": "Miami vs Texas Tech",
+              "pick": "Miami",
+              "confidence": 7,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g06",
+              "gameNumber": 6,
+              "matchup": "Washington vs Arizona State",
+              "pick": "Washington",
+              "confidence": 3,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g07",
+              "gameNumber": 7,
+              "matchup": "New Mexico vs Liberty",
+              "pick": "New Mexico",
+              "confidence": 1,
+              "source": "pool_sheet",
+              "isMock": false
+            }
+          ]
+        },
+        {
+          "playerId": "tara",
+          "playerName": "Tara",
+          "entered": true,
+          "participationSource": "pool_sheet",
+          "weeklyScore": null,
+          "isMockScore": false,
+          "source": "pool_sheet",
+          "isMockBallot": false,
+          "picks": [
+            {
+              "gameId": "2026-w15-g01",
+              "gameNumber": 1,
+              "matchup": "Alabama vs Cincinnati",
+              "pick": "Alabama",
+              "confidence": 8,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g02",
+              "gameNumber": 2,
+              "matchup": "Indiana vs BYU",
+              "pick": "Indiana",
+              "confidence": 10,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g03",
+              "gameNumber": 3,
+              "matchup": "Tennessee vs Iowa",
+              "pick": "Iowa",
+              "confidence": 5,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g04",
+              "gameNumber": 4,
+              "matchup": "Texas vs Boise State",
+              "pick": "Texas",
+              "confidence": 9,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g05",
+              "gameNumber": 5,
+              "matchup": "Miami vs Texas Tech",
+              "pick": "Miami",
+              "confidence": 7,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g06",
+              "gameNumber": 6,
+              "matchup": "Washington vs Arizona State",
+              "pick": "Washington",
+              "confidence": 4,
+              "source": "pool_sheet",
+              "isMock": false
+            },
+            {
+              "gameId": "2026-w15-g07",
+              "gameNumber": 7,
+              "matchup": "New Mexico vs Liberty",
+              "pick": "New Mexico",
+              "confidence": 3,
+              "source": "pool_sheet",
+              "isMock": false
+            }
+          ]
+        }
+      ]
     }
   ]
 }

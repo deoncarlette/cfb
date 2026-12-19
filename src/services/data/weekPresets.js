@@ -6,7 +6,8 @@
 // (down to 1) swaps it in. Default (none): N games ranked N..1.
 export const WEEK_PRESETS = {
   13: { deadlineIso: '2026-11-26T20:00:00-06:00' }, // Hate Week: Thanksgiving Thursday, 8 PM Central
-  14: { deadlineIso: '2026-12-04T12:00:00-06:00', points: { max: 10 } } // Conference championships: Friday noon Central; 1–10, each once, starting 10 down
+  14: { deadlineIso: '2026-12-04T12:00:00-06:00', points: { max: 10 } }, // Conference championships: Friday noon Central; 1–10, each once, starting 10 down
+  15: { points: { max: 10 } } // CFP first round + bowls: 1–10, each once, starting 10 down; each game locks at kickoff
 };
 
 // The week's points rule, or null for the usual N..1 ranking.
