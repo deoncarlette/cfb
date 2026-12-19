@@ -133,20 +133,41 @@ export async function fetchBowlGames() {
 }
 
 // Pool weeks from this one on are played on postseason games (CFP rounds and bowls together).
-// ESPN keeps the whole postseason as one list, so these weeks pull all of it and the week's
-// slate (the sample file or the commissioner) picks which games count.
+// ESPN keeps the postseason as its own list, so these weeks pull it and the week's slate (the
+// sample file or the commissioner) picks which games count. Each pool week also has a date
+// window, used if ESPN won't hand over the postseason list in one request.
 export const FIRST_POSTSEASON_POOL_WEEK = 15;
+const POSTSEASON_POOL_WINDOWS = { 15: ['2026-12-17', '2026-12-27'] };
 
-async function fetchPostseasonGames() {
-  const response = await fetch(`${ESPN_BASE}/scoreboard?limit=300&seasontype=3&dates=${SEASON}1201-${SEASON + 1}0131&groups=80`);
+async function scoreboardEvents(query) {
+  const response = await fetch(`${ESPN_BASE}/scoreboard?${query}`);
   if (!response.ok) throw new Error('Schedule unavailable');
-  return parseEvents((await response.json()).events || []);
+  return (await response.json()).events || [];
+}
+
+async function fetchPostseasonGames(week) {
+  const tries = [
+    () => scoreboardEvents('limit=300&seasontype=3&week=1&groups=80'),
+    () => scoreboardEvents(`limit=300&seasontype=3&dates=${SEASON}1201-${SEASON + 1}0131&groups=80`)
+  ];
+  for (const t of tries) {
+    const events = await t().catch(() => null);
+    if (events?.length) return parseEvents(events);
+  }
+  // Last resort: one request per day of this pool week's window.
+  const [from, to] = POSTSEASON_POOL_WINDOWS[week] || [];
+  if (!from) throw new Error('Schedule unavailable');
+  const days = [];
+  for (let d = new Date(from + 'T12:00:00Z'); d <= new Date(to + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 1)) days.push(d.toISOString().slice(0, 10).replace(/-/g, ''));
+  const lists = await Promise.all(days.map(day => scoreboardEvents(`limit=300&dates=${day}&groups=80`).catch(() => null)));
+  if (lists.every(l => l == null)) throw new Error('Schedule unavailable');
+  return parseEvents(lists.flat().filter(Boolean));
 }
 
 // Games for a week number, or bowl games for POSTSEASON.
 export function fetchGamesFor(week, groups) {
   if (week === POSTSEASON) return fetchBowlGames();
-  if (typeof week === 'number' && week >= FIRST_POSTSEASON_POOL_WEEK) return fetchPostseasonGames();
+  if (typeof week === 'number' && week >= FIRST_POSTSEASON_POOL_WEEK) return fetchPostseasonGames(week);
   if (week === 0) return fetchWeekZero(groups);
   return fetchEspnGames(week, groups);
 }
@@ -169,6 +190,8 @@ let currentWeekMemo = null;
 export function rankSourceFor(week) { return rankSource.get(week) || null; }
 export async function applyRankOverlay(gamesList, week) {
   if (typeof week !== 'number') return gamesList;
+  // Postseason pool weeks: the ranks ESPN shows on the games (final CFP rankings / seeds).
+  if (week >= FIRST_POSTSEASON_POOL_WEEK) { rankSource.set(week, { poll: 'as played', week }); return gamesList; }
   // Past weeks keep the ranks ESPN's scoreboard had for those games (the rankings out that
   // week: AP early on, CFP once it's out) — never today's.
   // (The current week, remembered for 10 minutes so each week's load doesn't re-ask ESPN.)

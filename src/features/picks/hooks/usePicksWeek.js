@@ -54,6 +54,7 @@ export function usePicksWeek(week) {
         : beforeSample ? [] : gamesForWeek(fetched, cfg, week, defaults));
       setUpdatedAt(new Date());
     } catch (e) {
+      console.warn('Week load failed:', e); // shows what broke when this isn't really ESPN
       setError("Couldn't reach ESPN. Try again in a moment.");
       setSample(null);
       setGames([]);
