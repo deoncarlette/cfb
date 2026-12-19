@@ -124,9 +124,13 @@ export async function recordsForWeek(week) {
 
 // Season totals through a week (sum of every scored week up to it). includeHidden: also total
 // players kept out of the standings (for showing their own season on Picks).
+// Weeks that don't count toward season totals for anyone (Week 14: only two players got picks
+// in). Their weekly scores still show on the Weekly view.
+export const EXCLUDED_FROM_TOTALS = new Set([14]);
+
 export async function computeOverallStandings(throughWeek, { includeHidden = false } = {}) {
   const totals = new Map(SEASON_ROSTER.map(name => [name, { user_name: name, score: 0 }]));
-  for (const w of mock.weeks.filter(w => w.week <= throughWeek)) {
+  for (const w of mock.weeks.filter(w => w.week <= throughWeek && !EXCLUDED_FROM_TOTALS.has(w.week))) {
     const rows = await weekRows(w.week, includeHidden);
     rows.forEach(s => {
       const entry = totals.get(s.user_name) || { user_name: s.user_name, score: 0 };

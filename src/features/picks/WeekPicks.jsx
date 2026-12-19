@@ -22,6 +22,7 @@ import { GameCard } from './components/GameCard.jsx';
 import { SubmitPicks } from './components/SubmitPicks.jsx';
 import { loadDraft, saveDraft, clearDraft } from './pickDrafts.js';
 import { pointsRuleFor } from '@/services/data/weekPresets.js';
+import { EXCLUDED_FROM_TOTALS } from '@/features/scoreboard/scoring.js';
 
 // One week's picks (or the bowl games): choose a winner on each game card, then order the
 // cards by confidence. Once games go final, each card shows the score and the points earned.
@@ -300,6 +301,7 @@ export function WeekPicks({ week, userName, nameKey }) {
             <WeekResults
               totals={viewingOther && !viewed ? { right: 0, wrong: 0, earned: 0, maxPossible: 0, total: 0, decided: totals.decided, noPicks: true } : totals}
               season={season}
+              countsToSeason={!EXCLUDED_FROM_TOTALS.has(week)}
               showWeek={totals.decided > 0 || anyLive}
             />
           )}

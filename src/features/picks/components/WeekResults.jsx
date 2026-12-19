@@ -3,7 +3,9 @@
 // the week's total points on the board ("possible").
 // season: the player's season before this week ({ right, wrong, points }); this week's results
 // are added on so the second row reads "season so far".
-export function WeekResults({ totals, season, showWeek = true }) {
+// countsToSeason false (a week left out of season totals): the season row skips this week.
+export function WeekResults({ totals, season, showWeek = true, countsToSeason = true }) {
+  const add = countsToSeason ? totals : { right: 0, wrong: 0, earned: 0 };
   const inPlay = totals.maxPossible - totals.earned;
   const allDone = inPlay === 0 && !totals.noPicks;
   return (
@@ -17,8 +19,8 @@ export function WeekResults({ totals, season, showWeek = true }) {
       )}
       {season && (
         <div className="season-results">
-          <div><strong>{season.right + totals.right}–{season.wrong + totals.wrong}</strong><span>season record</span></div>
-          <div><strong>{(season.points + totals.earned).toLocaleString()}</strong><span>season points</span></div>
+          <div><strong>{season.right + add.right}–{season.wrong + add.wrong}</strong><span>season record</span></div>
+          <div><strong>{(season.points + add.earned).toLocaleString()}</strong><span>season points</span></div>
         </div>
       )}
     </>

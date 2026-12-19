@@ -51,7 +51,7 @@ export function ScoreboardScreen() {
         ) : (
           <>
             <p className="muted small">
-              Wk {week} is this week's points{info?.possible ? ` (out of ${info.possible})` : ''}. Total is the season through Week {week}{week > 0 ? `; arrows show the change since Week ${week - 1}` : ''}.
+              Wk {week} is this week's points{info?.possible ? ` (out of ${info.possible})` : ''}. Total is the season through Week {week}{week > 0 ? `; arrows show the change since Week ${week - 1}` : ''}.{week >= 14 ? ' Week 14 doesn’t count toward totals.' : ''}
             </p>
             {loading ? <Centered>Loading…</Centered> : (
               <StandingsTable week={week} weeklyRecords={weeklyRecords} overallRecords={overallRecords} priorRanks={week > 0 ? priorRanks : null} />
